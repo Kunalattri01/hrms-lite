@@ -1,0 +1,84 @@
+{% extends "base/base.html" %}
+{% block title %}Attendance{% endblock %}
+
+{% block content %}
+
+<div class="mb-6">
+  <h1 class="text-2xl font-semibold text-gray-900">Attendance</h1>
+  <p class="text-sm text-gray-500"> Mark and view daily attendance </p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <!-- Mark Attendance -->
+  <div class="bg-white border rounded-lg p-5">
+    <h2 class="font-semibold text-gray-800 mb-4"> Mark Attendance </h2>
+
+    <form class="space-y-4" method="post">
+      {% csrf_token %}
+      <div>
+        <label class="text-sm font-medium">Employee</label>
+        <select class="mt-1 w-full border rounded-md px-3 py-2" name="employee">
+          <option>Select employee</option>
+          {% for row in dropdown_employees %}
+            <option value="{{ row.employee_id }}">{{ row.full_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div>
+        <label class="text-sm font-medium">Date</label>
+        <input type="date" name="date" class="mt-1 w-full border rounded-md px-3 py-2" max="{{ current_date|date:'Y-m-d' }}">
+      </div>
+
+      <div>
+        <label class="text-sm font-medium">Status</label>
+        <select name="status" class="mt-1 w-full border rounded-md px-3 py-2">
+          <option>Present</option>
+          <option>Absent</option>
+        </select>
+      </div>
+
+      <button class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700"> Submit </button>
+    </form>
+  </div>
+
+  <!-- Attendance Records -->
+  <div class="lg:col-span-2 bg-white border rounded-lg">
+    <div class="p-4 border-b font-semibold flex flex-wrap justify-between"> Attendance Records
+      <form method="get" class="flex items-end gap-3">
+
+        <div>
+          <label class="text-sm font-medium text-gray-700"> Filter by Date </label>
+          <input type="date" name="filter_date" value="{{ request.GET.filter_date }}" class="border rounded-md px-3">
+        </div>
+
+        <button type="submit" class="bg-gray-800 text-white px-4 rounded-md hover:bg-gray-900"> Show </button>
+
+        {% if request.GET.filter_date %}
+          <a href="{% url 'AttendancePage' %}" class="text-sm text-gray-600 underline"> Clear </a>
+        {% endif %}
+
+      </form>
+    </div>
+
+    <table class="min-w-full text-sm">
+      <thead class="bg-gray-50 text-gray-600">
+        <tr>
+          <th class="px-4 text-left">Employee</th>
+          <th class="px-4 py-2 text-left">Date</th>
+          <th class="px-4 py-2 text-left">Status</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y">
+        {% for row in attendance_data %}
+          <tr>
+            <td class="px-4 py-2">{{ row.employee.full_name }}</td>
+            <td class="px-4 py-2">{{ row.date|date:'d-M-Y ( D )' }}</td>
+            <td class="px-4 py-2 text-green-600">{{ row.status }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

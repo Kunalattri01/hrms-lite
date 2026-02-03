@@ -1,0 +1,87 @@
+{% extends "base/base.html" %}
+{% block title %}HRMS | Employees{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+  <h1 class="text-2xl font-semibold text-gray-900">Employee Management</h1>
+  <p class="text-sm text-gray-500 mt-1"> Add new employees and manage existing records </p>
+</div>
+
+<!-- Add Employee Form -->
+<div class="bg-white border border-gray-200 rounded p-6 mb-10">
+  <h2 class="text-lg font-semibold text-gray-900 mb-4"> Add New Employee </h2>
+
+  <form class="grid grid-cols-1 md:grid-cols-2 gap-4" method="post">
+    {% csrf_token %}
+      <input type="hidden" name="action" value="add"> 
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700"> Employee ID </label>
+        <input type="text" id="emp_id" name="emp_id" placeholder="EMP001" class="mt-1 w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700"> Full Name </label>
+        <input type="text" id="full_name" name="full_name" placeholder="Rahul Sharma" class="mt-1 w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700"> Email Address </label>
+        <input type="email" id="email_id" name="email_id" placeholder="rahul@company.com" class="mt-1 w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700"> Department </label>
+        <input type="text" id="dept_name" name="dept_name" placeholder="Engineering" class="mt-1 w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+      </div>
+
+      <div class="md:col-span-2 flex gap-3 pt-4">
+        <button type="submit" class="bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700 transition"> Save Employee </button>
+        <button type="reset" class="px-5 py-2 rounded border border-gray-300 text-gray-700 hover:bg-gray-50 transition"> Clear </button>
+      </div>
+  </form>
+</div>
+
+<!-- Existing Employees Table -->
+<div class="bg-white border border-gray-200 rounded">
+
+  <div class="px-6 py-4 border-b">
+    <h2 class="text-lg font-semibold text-gray-900"> Existing Employees </h2>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <thead class="bg-gray-50 text-gray-600">
+        <tr>
+          <th class="px-6 py-3 text-left font-medium">Employee ID</th>
+          <th class="px-6 py-3 text-left font-medium">Name</th>
+          <th class="px-6 py-3 text-left font-medium">Email</th>
+          <th class="px-6 py-3 text-left font-medium">Department</th>
+          <th class="px-6 py-3 text-right font-medium">Action</th>
+        </tr>
+      </thead>
+
+      <tbody class="divide-y">
+        {% for row in report_data %}
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-3 text-gray-800">{{ row.employee_id }}</td>
+            <td class="px-6 py-3 text-gray-800">{{ row.full_name }}</td>
+            <td class="px-6 py-3 text-gray-600">{{ row.email }}</td>
+            <td class="px-6 py-3 text-gray-600">{{ row.department }}</td>
+            <td class="px-6 py-3 text-right">
+              <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="emp_id" value="{{ row.id }}">
+                <button type="submit" class="text-red-600 hover:underline text-sm">
+                  Delete
+                </button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base/base.html" %}
+{% block title %}HRMS | Dashboard{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="mb-8">
+  <h1 class="text-2xl font-semibold text-gray-900">Dashboard</h1>
+  <p class="text-sm text-gray-500 mt-1"> High-level overview of employee and HR activities </p>
+</div>
+
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+
+  <!-- Total Employees -->
+  <div class="bg-white rounded-lg border border-gray-200 p-5">
+    <p class="text-sm text-gray-500">Total Employees</p>
+    <p class="mt-2 text-3xl font-semibold text-gray-900"> {{ total_employees }} </p>
+  </div>
+
+  <!-- Present Today -->
+  <div class="bg-white rounded-lg border border-gray-200 p-5">
+    <p class="text-sm text-gray-500">Present Today</p>
+    <p class="mt-2 text-3xl font-semibold text-green-600"> {{ present_today }} </p>
+  </div>
+
+  <!-- Absent Today -->
+  <div class="bg-white rounded-lg border border-gray-200 p-5">
+    <p class="text-sm text-gray-500">Absent Today</p>
+    <p class="mt-2 text-3xl font-semibold text-red-600"> {{ absent_today }} </p>
+  </div>
+
+  <!-- New Joinees -->
+  <div class="bg-white rounded-lg border border-gray-200 p-5">
+    <p class="text-sm text-gray-500">New Joinees (This Month)</p>
+    <p class="mt-2 text-3xl font-semibold text-blue-600"> {{ new_joinees }} </p>
+  </div>
+
+</div>
+
+<!-- Main Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+  <div class="lg:col-span-2 bg-white border border-gray-200 rounded-lg">
+
+    <div class="px-5 py-4 border-b">
+      <h2 class="text-lg font-semibold text-gray-900"> Recently Added Employees </h2>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-gray-50 text-gray-600">
+          <tr>
+            <th class="px-5 py-3 text-left font-medium">Employee Name</th>
+            <th class="px-5 py-3 text-left font-medium">Department</th>
+            <th class="px-5 py-3 text-left font-medium">Status</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y">
+          {% for emp in recent_employees %}
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3 text-gray-800"> {{ emp.full_name }} </td>
+              <td class="px-5 py-3 text-gray-600"> {{ emp.department }} </td>
+              <td class="px-5 py-3 text-green-600 font-medium"> Active </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="3" class="px-5 py-6 text-center text-gray-500"> No employees added yet </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="bg-white border border-gray-200 rounded-lg">
+
+    <div class="px-5 py-4 border-b">
+      <h2 class="text-lg font-semibold text-gray-900"> Recent Activity </h2>
+    </div>
+
+    <div class="px-5 py-4">
+      <ul class="space-y-4 text-sm text-gray-600">
+        {% for emp in recent_employees %}
+          <li>
+            Employee <span class="font-medium text-gray-800"> {{ emp.full_name }} </span> joined the organization
+          </li>
+        {% empty %}
+          <li class="text-gray-500"> No recent activity available </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{% block title %}HRMS Lite{% endblock %}</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Notifications -->
+  {% include "base/components/messages.html" %}
+
+  <!-- Sidebar -->
+  {% include "base/components/sidebar.html" %}
+
+  <!-- Page Content -->
+  <main class="max-w-7xl mx-auto p-4">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Global Loader -->
+  {% include "base/components/loader.html" %}
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
